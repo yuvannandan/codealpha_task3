@@ -1,0 +1,46 @@
+def get_response(user_input):
+    user_input = user_input.lower().strip()
+    
+    if any(word in user_input for word in ["hello", "hi", "hey", "greetings"]):
+        return "Hi there! 👋 How can I help you?"
+    
+    elif any(word in user_input for word in ["how are you", "how r you", "how do you do"]):
+        return "I'm doing great, thanks for asking! 😊"
+    
+    elif any(word in user_input for word in ["what is your name", "who are you", "your name"]):
+        return "I'm ChatBot 🤖, your simple rule-based assistant!"
+    
+    elif any(word in user_input for word in ["what can you do", "help", "features"]):
+        return "I can respond to greetings, answer how I'm doing, tell you my name, and say goodbye!"
+    
+    elif any(word in user_input for word in ["bye", "goodbye", "see you", "exit", "quit"]):
+        return "Goodbye! 👋 Have a great day!"
+    
+    else:
+        return "Sorry, I didn't understand that. Try: 'hello', 'how are you', or 'bye'."
+
+
+def chatbot():
+    print("=" * 40)
+    print("       Welcome to ChatBot 🤖")
+    print("  Type 'bye' or 'quit' to exit")
+    print("=" * 40)
+    
+    while True:
+        user_input = input("\nYou: ").strip()
+        
+        if not user_input:
+            print("Bot: Please type something!")
+            continue
+        
+        response = get_response(user_input)
+        print(f"Bot: {response}")
+        
+        if any(word in user_input.lower() for word in ["bye", "goodbye", "see you", "exit", "quit"]):
+            break
+
+    print("\n" + "=" * 40)
+    print("     Thanks for chatting! Bye! 👋")
+    print("=" * 40)
+
+chatbot()
